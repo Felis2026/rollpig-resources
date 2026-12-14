@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "resource_version": "2026-11-23.1",
+  "resource_version": "2026-12-14.1",
   "min_plugin_version": "0.2.0",
   "pig_json": {
     "path": "pig.json",
-    "size": 83486,
-    "sha256": "33754dcb96cb87759d8b260c7cd69441a82cafb8d7e4b60b3738d21ac4e3fedc"
+    "size": 87857,
+    "sha256": "57d99869484a3d10fb7eb164977cc70661538716944d3729050d570cae6cde2e"
   },
   "images": [
     {
@@ -1624,6 +1624,76 @@
       "path": "images/hacker-pig.png",
       "size": 45010,
       "sha256": "6f2dde32fc78f4c2f7ac7b8707a54ce2de66ac7c8299bf4045f47286a7529092"
+    },
+    {
+      "id": "hero-pig",
+      "filename": "hero-pig.png",
+      "path": "images/hero-pig.png",
+      "size": 50906,
+      "sha256": "66c137529950d6d0e72cf4fbbe6a3b6137d16d45b70bba88d3812b625ecde011"
+    },
+    {
+      "id": "mage-pig",
+      "filename": "mage-pig.png",
+      "path": "images/mage-pig.png",
+      "size": 52590,
+      "sha256": "acca355aacd303ce5f670365edfde6967791a6b37172451aa19b1388dd324a19"
+    },
+    {
+      "id": "knight-pig",
+      "filename": "knight-pig.png",
+      "path": "images/knight-pig.png",
+      "size": 47293,
+      "sha256": "45cc7db56bd71ac6816ca0008762207c0e3f09f626948ed11d2805b2de2bad94"
+    },
+    {
+      "id": "ranger-pig",
+      "filename": "ranger-pig.png",
+      "path": "images/ranger-pig.png",
+      "size": 46770,
+      "sha256": "fba0f64f4c7d08d597feb1e6aa43f49ac8b3c0f4210e28f6cfa5ba7a6bf393a4"
+    },
+    {
+      "id": "bard-pig",
+      "filename": "bard-pig.png",
+      "path": "images/bard-pig.png",
+      "size": 48202,
+      "sha256": "ab98408deb834db6e4f91d52890088ce15926426dcc657040f4f164f671685d3"
+    },
+    {
+      "id": "druid-pig",
+      "filename": "druid-pig.png",
+      "path": "images/druid-pig.png",
+      "size": 54937,
+      "sha256": "062fece46e5694faeceff6c36f2c6ef940b3d4bb9288a6c4f9a1922677e362a9"
+    },
+    {
+      "id": "berserker-pig",
+      "filename": "berserker-pig.png",
+      "path": "images/berserker-pig.png",
+      "size": 53294,
+      "sha256": "1c9c9c02eabba28c06b712f5e1ec449803f8e38384d1eafb0c76a784e06c6190"
+    },
+    {
+      "id": "alchemist-pig",
+      "filename": "alchemist-pig.png",
+      "path": "images/alchemist-pig.png",
+      "size": 44713,
+      "sha256": "88106f0c9c90146c17e31a921c59904ddc0762b386d441cc63e121cbe2155232"
+    },
+    {
+      "id": "overlord-pig",
+      "filename": "overlord-pig.png",
+      "path": "images/overlord-pig.png",
+      "size": 47083,
+      "sha256": "3338b8672a443c90142e6a2d85a6238af934d402ca6eafa21fb75f4e02ae17ae"
+    },
+    {
+      "id": "necromancer-pig",
+      "filename": "necromancer-pig.png",
+      "path": "images/necromancer-pig.png",
+      "size": 49320,
+      "sha256": "2a3e2cccb6cb3c3abcf4b889908262830fa06f2e817d613e251714e6f844c566"
     }
   ],
   "optional_files": {
@@ -1638,7 +1708,7 @@
       "sha256": "3d3cce695196c2351811fd2fccf9917922f44d5a9f3e7af570b609a92a6fc368"
     }
   },
-  "created_at": "2026-11-23T12:40:51.488544+00:00",
+  "created_at": "2026-12-14T01:21:16.008433+00:00",
   "variant_images": [
     {
       "pig_id": "mechanical-pig",
