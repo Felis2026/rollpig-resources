@@ -2,13 +2,13 @@
   "schema_version": 1,
   "overlay": true,
   "overlay_name": "rollpig-pjsk",
-  "resource_version": "pjsk-2026-07-20.1",
+  "resource_version": "pjsk-2026-12-14.1",
   "base_manifest_url": "https://pig.felislab.cc/resources/rollpig/manifest.json",
   "allow_override": false,
   "pig_json": {
     "path": "pig.json",
-    "size": 1896,
-    "sha256": "ec4759b676158bec22ccbbb6da19b5dec5435af99388755bd40dd75491384c19"
+    "size": 2790,
+    "sha256": "c0c91388c8e1fed1359045a8dd115df87fb3b2ba90ca7b8a4777a69595dcc71d"
   },
   "optional_files": {
     "pig_rules": {
@@ -57,8 +57,22 @@
       "path": "images/taiko-pig.png",
       "size": 60770,
       "sha256": "3ccd295f44c67b1a47c6bd07f6e3a3189c4f5debc229a2c3cadb31a1da407238"
+    },
+    {
+      "id": "clockin-pig",
+      "filename": "clockin-pig.png",
+      "path": "images/clockin-pig.png",
+      "size": 47036,
+      "sha256": "aa80b181298b34f713eeb792c521167d72927bd3acca29784c86a9b714b9dbc0"
+    },
+    {
+      "id": "clockout-pig",
+      "filename": "clockout-pig.png",
+      "path": "images/clockout-pig.png",
+      "size": 48850,
+      "sha256": "81e199e49cb2ea216e974c8ab26d5d19b887ade1565917440d664e608536912b"
     }
   ],
-  "created_at": "2026-07-20T03:55:46.321272+00:00",
+  "created_at": "2026-12-14T01:25:47.812950+00:00",
   "min_plugin_version": "0.6.2"
 }
