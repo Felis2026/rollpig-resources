@@ -2,16 +2,16 @@
   "schema_version": 1,
   "overlay": true,
   "overlay_name": "rollpig-gif",
-  "resource_version": "gif-2026-08-14.1",
+  "resource_version": "gif-2026-12-14.1",
   "min_plugin_version": "0.8.2",
   "base_manifest_url": "https://pig.felislab.cc/resources/rollpig/manifest.json",
   "allow_override": false,
   "pig_json": {
     "path": "pig.json",
-    "size": 2418,
-    "sha256": "cc7592c396de07410838028bbd3b15e0ffe526c5d07ec6a96bb8c3570eacd849"
+    "size": 3692,
+    "sha256": "ad1c3d8d0c3b50740ce01e5e4f95ca2a8d6a80ba8aa1e9cc15e9b980c1d4b31b"
   },
-  "created_at": "2026-08-14T15:00:24.637418+00:00",
+  "created_at": "2026-12-14T01:25:47.738812+00:00",
   "optional_files": {
     "pig_rules": {
       "path": "pig_rules.json",
@@ -73,6 +73,27 @@
       "path": "images/bad-piggy.gif",
       "size": 20693,
       "sha256": "511a43139b3fefdce656a8d2ea56c4f8f8fbabdf5e9d7d631c1dc7856b3c96f1"
+    },
+    {
+      "id": "call-pig",
+      "filename": "call-pig.gif",
+      "path": "images/call-pig.gif",
+      "size": 31933,
+      "sha256": "229f04b96e7870efdef6f20043e2f6069588f5957bad54f58a6e3b471d1987c5"
+    },
+    {
+      "id": "ban-pig",
+      "filename": "ban-pig.gif",
+      "path": "images/ban-pig.gif",
+      "size": 17856,
+      "sha256": "91361e9bc33c56708c88a51c921de424b7e4b04da33f0ae8767e80c7ca1a0408"
+    },
+    {
+      "id": "star-matter-pig",
+      "filename": "star-matter-pig.gif",
+      "path": "images/star-matter-pig.gif",
+      "size": 146279,
+      "sha256": "3ae8e422f435b31c70aea869fcb8500d627fd7f7be0670293f92962e6c9825a4"
     }
   ]
 }
