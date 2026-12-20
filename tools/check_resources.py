@@ -40,6 +40,8 @@ RULE_KEYS = (
     "roast_excluded_pigs",
 )
 TEXT_FIELDS = ("name", "description", "analysis")
+PIG_OPTIONAL_FIELDS = ("credits",)
+CREDIT_FIELDS = ("idea", "art", "ex")
 EX_LEVEL_KEYS = {str(level) for level in range(1, 6)}
 EX_VARIANT_SUFFIXES = {".png", ".gif"}
 
@@ -219,12 +221,105 @@ def _valid_pig_id(value: Any) -> bool:
     return isinstance(value, str) and PIG_ID_PATTERN.fullmatch(value) is not None
 
 
-def _validate_pigs(path: Path, data: list[Any] | None, reporter: Reporter) -> set[str]:
-    """校验 pig.json 的 ID 和必填文案，返回当前包可用的 ID 集合。"""
+def _validate_credit_authors(
+    value: Any,
+    *,
+    path: Path,
+    label: str,
+    reporter: Reporter,
+) -> bool:
+    """校验单个署名角色值，支持非空字符串或非空字符串数组。"""
+
+    if isinstance(value, str):
+        names = [value]
+    elif isinstance(value, list) and value:
+        names = value
+    else:
+        reporter.error(path, f"{label} 必须是非空字符串或非空字符串数组")
+        return False
+
+    seen: set[str] = set()
+    valid = True
+    for raw_name in names:
+        if not isinstance(raw_name, str) or not raw_name.strip().lstrip("@").strip():
+            reporter.error(path, f"{label} 包含无效创作者昵称: {raw_name!r}")
+            valid = False
+            continue
+        normalized = raw_name.strip().lstrip("@").strip()
+        if normalized in seen:
+            reporter.warning(path, f"{label} 重复列出创作者昵称: {normalized}")
+        seen.add(normalized)
+    return valid
+
+
+def _validate_pig_metadata(
+    path: Path,
+    item: dict[str, Any],
+    *,
+    label_prefix: str,
+    reporter: Reporter,
+) -> set[int]:
+    """校验可选的创作者署名字段，返回声明了 EX 署名的等级集合。"""
+
+    credited_ex_levels: set[int] = set()
+    if "credits" not in item:
+        return credited_ex_levels
+
+    credits = item["credits"]
+    if not isinstance(credits, dict) or not credits:
+        reporter.error(path, f"{label_prefix} 的 credits 必须是非空 JSON object")
+        return credited_ex_levels
+
+    unknown_credit_keys = sorted(set(credits) - set(CREDIT_FIELDS))
+    if unknown_credit_keys:
+        reporter.error(path, f"{label_prefix} 的 credits 含未支持字段: {', '.join(unknown_credit_keys)}")
+
+    has_any_credit = False
+    for role in ("idea", "art"):
+        if role in credits:
+            has_any_credit = True
+            _validate_credit_authors(
+                credits[role],
+                path=path,
+                label=f"{label_prefix} 的 credits.{role}",
+                reporter=reporter,
+            )
+
+    if "ex" in credits:
+        raw_ex = credits["ex"]
+        if not isinstance(raw_ex, dict) or not raw_ex:
+            reporter.error(path, f"{label_prefix} 的 credits.ex 必须是非空 JSON object")
+        else:
+            has_any_credit = True
+            for raw_level, authors in raw_ex.items():
+                level_key = str(raw_level)
+                if level_key not in EX_LEVEL_KEYS:
+                    reporter.error(path, f"{label_prefix} 的 credits.ex 包含无效等级键: {raw_level!r}")
+                    continue
+                if _validate_credit_authors(
+                    authors,
+                    path=path,
+                    label=f"{label_prefix} 的 credits.ex.{level_key}",
+                    reporter=reporter,
+                ):
+                    credited_ex_levels.add(int(level_key))
+
+    if not has_any_credit:
+        reporter.error(path, f"{label_prefix} 的 credits 至少要提供 idea、art 或 ex 之一")
+    return credited_ex_levels
+
+
+def _validate_pigs(
+    path: Path,
+    data: list[Any] | None,
+    reporter: Reporter,
+) -> tuple[set[str], dict[str, set[int]]]:
+    """校验 pig.json 的 ID、必填文案及可选元数据，返回 ID 集合与 EX 署名等级映射。"""
 
     ids: set[str] = set()
+    credited_ex_map: dict[str, set[int]] = {}
     if data is None:
-        return ids
+        return ids, credited_ex_map
     for index, item in enumerate(data):
         label = f"第 {index + 1} 项"
         if not isinstance(item, dict):
@@ -242,10 +337,18 @@ def _validate_pigs(path: Path, data: list[Any] | None, reporter: Reporter) -> se
             value = item.get(field_name)
             if not isinstance(value, str) or not value.strip():
                 reporter.error(path, f"小猪 {pig_id} 的 {field_name} 必须是非空字符串")
-        unknown_fields = sorted(set(item) - {"id", *TEXT_FIELDS})
+        ex_levels = _validate_pig_metadata(
+            path,
+            item,
+            label_prefix=f"小猪 {pig_id}",
+            reporter=reporter,
+        )
+        if ex_levels:
+            credited_ex_map[pig_id] = ex_levels
+        unknown_fields = sorted(set(item) - {"id", *TEXT_FIELDS, *PIG_OPTIONAL_FIELDS})
         if unknown_fields:
             reporter.warning(path, f"小猪 {pig_id} 含未登记字段: {', '.join(unknown_fields)}")
-    return ids
+    return ids, credited_ex_map
 
 
 def _validate_overrides(
@@ -279,7 +382,13 @@ def _validate_overrides(
         for field_name in TEXT_FIELDS:
             if field_name in item and (not isinstance(item[field_name], str) or not item[field_name].strip()):
                 reporter.error(path, f"覆盖项 {pig_id} 的 {field_name} 必须是非空字符串")
-        unknown_fields = sorted(set(item) - {"id", *TEXT_FIELDS})
+        _validate_pig_metadata(
+            path,
+            item,
+            label_prefix=f"覆盖项 {pig_id}",
+            reporter=reporter,
+        )
+        unknown_fields = sorted(set(item) - {"id", *TEXT_FIELDS, *PIG_OPTIONAL_FIELDS})
         if unknown_fields:
             reporter.warning(path, f"覆盖项 {pig_id} 含未登记字段: {', '.join(unknown_fields)}")
     return ids
@@ -1055,7 +1164,7 @@ def _validate_pack(
     manifest_path = pack_dir / "manifest.json"
 
     pigs = _read_json(pig_path, reporter, expected_type=list, max_size=PIG_JSON_MAX_SIZE)
-    state.pig_ids = _validate_pigs(pig_path, pigs, reporter)
+    state.pig_ids, credited_ex_map = _validate_pigs(pig_path, pigs, reporter)
     duplicate_ids = sorted(state.pig_ids & prior_ids)
     if duplicate_ids:
         reporter.error(pig_path, f"与前序资源包重复 ID: {', '.join(duplicate_ids[:20])}")
@@ -1083,6 +1192,13 @@ def _validate_pack(
         available_ids=state.pig_ids,
         allow_variants=not spec.overlay,
     )
+    for pig_id, ex_levels in credited_ex_map.items():
+        for level in sorted(ex_levels):
+            if (pig_id, level) not in variant_specs:
+                reporter.warning(
+                    pig_path,
+                    f"小猪 {pig_id} 的 credits.ex.{level} 未在 pig_ex_variants.json 中定义对应差分",
+                )
 
     manifest = _read_json(manifest_path, reporter, expected_type=dict, max_size=MANIFEST_MAX_SIZE)
     state.version = _validate_manifest_header(
