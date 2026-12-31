@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "resource_version": "2026-12-14.1",
+  "resource_version": "2027-01-01.1",
   "min_plugin_version": "0.2.0",
   "pig_json": {
     "path": "pig.json",
-    "size": 87857,
-    "sha256": "57d99869484a3d10fb7eb164977cc70661538716944d3729050d570cae6cde2e"
+    "size": 90870,
+    "sha256": "52a38cf0f78df25d664e761651bb8233243e949e37802ca1c7ee9eabb5f14aa6"
   },
   "images": [
     {
@@ -1694,6 +1694,48 @@
       "path": "images/necromancer-pig.png",
       "size": 49320,
       "sha256": "2a3e2cccb6cb3c3abcf4b889908262830fa06f2e817d613e251714e6f844c566"
+    },
+    {
+      "id": "zhuniu-pig",
+      "filename": "zhuniu-pig.png",
+      "path": "images/zhuniu-pig.png",
+      "size": 62653,
+      "sha256": "c6db0276cc80cf7518ecf6b81a734d73383d2ba995bffd651e215b8bb039b39b"
+    },
+    {
+      "id": "guga-pig",
+      "filename": "guga-pig.png",
+      "path": "images/guga-pig.png",
+      "size": 58529,
+      "sha256": "e3f5571e0e66d3da0bab2c9a0931ed44ab92034f80409fa2a3a81de4d1864618"
+    },
+    {
+      "id": "gojo-pig",
+      "filename": "gojo-pig.png",
+      "path": "images/gojo-pig.png",
+      "size": 78039,
+      "sha256": "f03d337aee77cb4243c7c0a0a27189cbb669a5fcc287181e923d22d26bbedf8a"
+    },
+    {
+      "id": "apollo-pig",
+      "filename": "apollo-pig.png",
+      "path": "images/apollo-pig.png",
+      "size": 71943,
+      "sha256": "5d3717b1413f85309320fc06b64565f9807415e53fca23cb431b10d76397292a"
+    },
+    {
+      "id": "super-fat-pig",
+      "filename": "super-fat-pig.png",
+      "path": "images/super-fat-pig.png",
+      "size": 42585,
+      "sha256": "86c068d9bfc4085fe9d6766cf948eae2ae07338d09aecee11c0f28be6f9c8729"
+    },
+    {
+      "id": "nian-beast-pig",
+      "filename": "nian-beast-pig.png",
+      "path": "images/nian-beast-pig.png",
+      "size": 86445,
+      "sha256": "937a4279f91962d1ccad9a0b0b1438be6bdd12d01e27ab3496cae4ef2d9b491e"
     }
   ],
   "optional_files": {
@@ -1708,7 +1750,7 @@
       "sha256": "3d3cce695196c2351811fd2fccf9917922f44d5a9f3e7af570b609a92a6fc368"
     }
   },
-  "created_at": "2026-12-14T01:21:16.008433+00:00",
+  "created_at": "2026-12-31T16:36:13.241696+00:00",
   "variant_images": [
     {
       "pig_id": "mechanical-pig",
